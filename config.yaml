@@ -1,0 +1,26 @@
+data:
+  csv_path: "data/annotations.csv"
+  img_root: "data/images"
+  filename_col: "filename"
+  label_col: "label"
+  val_ratio: 0.1
+  test_ratio: 0.2
+
+transforms:
+  image_size: 224
+  crop_scale: [0.8, 1.0]
+  hflip_prob: 0.5
+
+training:
+  batch_size: 32
+  num_workers: 4
+  epochs: 30
+  lr: 0.001
+  weight_decay: 1e-4
+  label_smoothing: 0.0
+  grad_clip: 1.0
+  save_every: 5
+  early_stop_patience: 8
+  use_class_weights: true
+
+seed: 42
